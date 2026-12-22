@@ -35,6 +35,8 @@
   "resolutions": {
     "proxy-addr": "^2.0.8",
     "**/js-yaml/argparse": "^3.0.0",
-    "shell-quote": "^1.11.0"
+    "shell-quote": "^1.11.0",
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
   }
 }
