@@ -1,10 +1,10 @@
-# Blue-Green Deployment with AWS Terraform
+# Zero-Downtime Deploys
 
-[![CI](https://github.com/Sagargupta16/terraform-aws-ecs-blue-green/actions/workflows/ci.yml/badge.svg)](https://github.com/Sagargupta16/terraform-aws-ecs-blue-green/actions/workflows/ci.yml)
+[![CI](https://github.com/Sagargupta16/zero-downtime-deploys/actions/workflows/ci.yml/badge.svg)](https://github.com/Sagargupta16/zero-downtime-deploys/actions/workflows/ci.yml)
 [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=Sagargupta16_Blue_Green_AWS_Terraform&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=Sagargupta16_Blue_Green_AWS_Terraform)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Infrastructure-as-Code for a multi-environment Blue/Green deployment pipeline on AWS. A single `terraform apply` provisions the network, registry, CI/CD, and three isolated ECS environments (dev, test, prod) for a containerized Node.js reference app.
+Terraform for a multi-environment blue/green deployment pipeline on AWS. A single `terraform apply` provisions the network, registry, CI/CD, and three isolated ECS environments (dev, test, prod) for a containerized Node.js reference app.
 
 **Why it exists:** shipping a new container version without downtime, with a way to test it on real infrastructure before users see it, and an automatic way back when it breaks. The new version runs next to the old one, gets 30% of production traffic for a minute, then takes over, or traffic goes back to the old version when a 5xx or health alarm fires.
 
@@ -87,8 +87,8 @@ The specs behind the pictures are [`docs/diagrams/runtime.yaml`](docs/diagrams/r
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/Sagargupta16/terraform-aws-ecs-blue-green.git
-   cd terraform-aws-ecs-blue-green
+   git clone https://github.com/Sagargupta16/zero-downtime-deploys.git
+   cd zero-downtime-deploys
    ```
 
 2. **Configure AWS credentials**

@@ -6,7 +6,7 @@ locals {
     {
       ProjectName   = var.project_name
       CreatedBy     = "Terraform"
-      Repository    = "terraform-aws-ecs-blue-green"
+      Repository    = "zero-downtime-deploys"
       Branch        = "feature/modifications"
       ResourceGroup = var.project_name
     }
