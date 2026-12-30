@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.5.2] - 2026-12-30
+
+### Changed
+- Repository renamed from `terraform-aws-ecs-blue-green` to `zero-downtime-deploys`, and the project is now called Zero-Downtime Deploys: the name says what it gives you, and the README covers how. GitHub redirects the old URL. `github_repo` in `terraform.tfvars`, the `terraform/README.md` example and `tests/pipelines.tftest.hcl` name the new repository, so the next `apply` points both CodePipeline sources at it. The `Repository` default tag, the README title, badge and clone commands, the test app's page description and the SECURITY report subject follow. The SonarCloud project key is unchanged.
+
 ## [1.5.1] - 2026-10-25
 
 ### Security
