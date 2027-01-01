@@ -26,19 +26,19 @@ nodes:
 # Top to bottom is time: calls solid, replies dashed back to the caller.
 edges:
   - github -> pipeline: { label: push, evidence: ["terraform/codepipeline_main/main.tf:73#CodeStarSourceConnection", "terraform/codepipeline_main/main.tf:77#push"] }
-  - pipeline -> build: { label: StartBuild (source), evidence: ["terraform/codepipeline_main/main.tf:111#CodeBuild", "terraform/iam/main.tf:336#StartBuild"] }
+  - pipeline -> build: { label: StartBuild (source), evidence: ["terraform/codepipeline_main/main.tf:111#CodeBuild", "terraform/iam/main.tf:340#StartBuild"] }
   - build -> build: { label: "80% test gate, docker build", evidence: "buildspec.yml:40#yarn test --coverage" }
   - build -> ecr: { label: docker push, evidence: "buildspec.yml:45#docker push" }
   - ecr --> build: { label: sha256 digest, evidence: "buildspec.yml:47#RepoDigests" }
   - build --> pipeline: { label: "taskdef.json, imageDetail.json", evidence: ["buildspec.yml:50#render-deploy-artifacts.sh", "scripts/render-deploy-artifacts.sh:60#imageDetail.json"] }
   - pipeline -> deploy: { label: "Deploy-Test: new task definition, appspec.yml", evidence: "terraform/codepipeline_main/main.tf:129#deploy_provider" }
-  - deploy -> ecs: { label: CreateTaskSet (green), evidence: "terraform/iam/main.tf:242#CreateTaskSet" }
+  - deploy -> ecs: { label: CreateTaskSet (green), evidence: "terraform/iam/main.tf:243#CreateTaskSet" }
   - deploy -> alb: { label: ":8080 test listener to green", evidence: "terraform/codedeploy/main.tf:139#test_traffic_route" }
   - deploy -> alb: { label: "30% of :80 to green for 1 min", evidence: "terraform/codedeploy/main.tf:72#TimeBasedCanary" }
-  - deploy -> alarms: { label: DescribeAlarms, evidence: "terraform/iam/main.tf:269#DescribeAlarms" }
+  - deploy -> alarms: { label: DescribeAlarms, evidence: "terraform/iam/main.tf:270#DescribeAlarms" }
   - alarms --> deploy: { label: alarm states, evidence: "terraform/codedeploy/main.tf:98#alarm_configuration" }
   - deploy -> alb: { label: "all of :80 back to blue", evidence: "terraform/codedeploy/main.tf:93#DEPLOYMENT_STOP_ON_ALARM" }
-  - deploy -> ecs: { label: delete green task set, evidence: ["terraform/codedeploy/main.tf:91#auto_rollback_configuration", "terraform/iam/main.tf:243#DeleteTaskSet"] }
+  - deploy -> ecs: { label: delete green task set, evidence: ["terraform/codedeploy/main.tf:91#auto_rollback_configuration", "terraform/iam/main.tf:244#DeleteTaskSet"] }
   - deploy -> alb: { label: "other 70% of :80 to green", evidence: "terraform/codedeploy/main.tf:74#interval" }
   - deploy -> ecs: { label: "delete blue task set after 1 min", evidence: "terraform/codedeploy/main.tf:111#termination_wait_time_in_minutes" }
 

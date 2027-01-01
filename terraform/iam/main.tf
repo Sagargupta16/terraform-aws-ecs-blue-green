@@ -2,7 +2,8 @@
 
 locals {
   log_group_arn_any = "arn:aws:logs:${var.region}:${var.account_id}:log-group:*"
-  ecr_repo_arn_any  = "arn:aws:ecr:${var.region}:${var.account_id}:repository/*"
+  # The ecr module names its repository <name>-ecr-repo.
+  ecr_repo_arn = "arn:aws:ecr:${var.region}:${var.account_id}:repository/${var.name}-ecr-repo"
 
   # The vpc module names its flow log group <name>-vpc-flow-logs.
   flow_log_group_arn = "arn:aws:logs:${var.region}:${var.account_id}:log-group:${var.name}-vpc-flow-logs"
@@ -188,7 +189,7 @@ resource "aws_iam_role_policy" "codebuild_inline" {
           "ecr:BatchCheckLayerAvailability",
           "ecr:PutImage"
         ]
-        Resource = local.ecr_repo_arn_any
+        Resource = local.ecr_repo_arn
       },
       {
         Effect = "Allow"
@@ -278,9 +279,12 @@ resource "aws_iam_role_policy" "codedeploy_inline" {
         Resource = "${var.s3_bucket_arn}/*"
       },
       {
-        Effect   = "Allow"
-        Action   = ["iam:PassRole"]
-        Resource = "*"
+        Effect = "Allow"
+        Action = ["iam:PassRole"]
+        Resource = [
+          aws_iam_role.ecs_task_execution_role.arn,
+          aws_iam_role.ecs_task_role.arn
+        ]
         Condition = {
           StringLike = {
             "iam:PassedToService" = ["ecs-tasks.amazonaws.com"]
@@ -377,7 +381,7 @@ resource "aws_iam_role_policy" "codepipeline_inline" {
       {
         Effect   = "Allow"
         Action   = ["ecr:DescribeImages"]
-        Resource = local.ecr_repo_arn_any
+        Resource = local.ecr_repo_arn
       },
       {
         Effect   = "Allow"

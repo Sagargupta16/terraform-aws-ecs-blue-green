@@ -82,6 +82,25 @@ run "codedeploy_engine_permissions" {
   }
 
   assert {
+    condition = anytrue([
+      for st in jsondecode(aws_iam_role_policy.codedeploy_inline.policy).Statement :
+      st.Action == ["iam:PassRole"] && try(toset(st.Resource), toset([st.Resource])) == toset([
+        "arn:aws:iam::111122223333:role/test-app-EcsTaskExecutionRole",
+        "arn:aws:iam::111122223333:role/test-app-EcsTaskRole",
+      ])
+    ])
+    error_message = "CodeDeploy may pass only the two ECS task roles."
+  }
+
+  assert {
+    condition = anytrue([
+      for st in jsondecode(aws_iam_role_policy.codebuild_inline.policy).Statement :
+      contains(st.Action, "ecr:PutImage") && st.Resource == "arn:aws:ecr:us-east-1:111122223333:repository/test-app-ecr-repo"
+    ])
+    error_message = "CodeBuild may push only to this project's repository."
+  }
+
+  assert {
     condition     = length(aws_iam_role.ecs_infrastructure_role) == 0
     error_message = "The ECS infrastructure role is only for the ecs engine."
   }
