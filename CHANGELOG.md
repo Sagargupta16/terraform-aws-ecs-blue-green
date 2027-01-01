@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.3] - 2027-01-01
+
+### Security
+- The CodeDeploy role may pass only the ECS task execution role and task role, not every role an ECS task can use.
+- CodeBuild pushes, and CodePipeline reads, only this project's ECR repository, not every repository in the account.
+- The CI workflow declares a read-only default token.
+
 ## [1.5.2] - 2026-12-30
 
 ### Changed
